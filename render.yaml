@@ -1,0 +1,16 @@
+# Render par "New > Blueprint" se ye file apne aap service bana degi.
+# BOT_TOKEN aur GEMINI_API_KEY Render dashboard mein dalne honge,
+# is file mein kabhi mat likho.
+services:
+  - type: web
+    name: ai-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
